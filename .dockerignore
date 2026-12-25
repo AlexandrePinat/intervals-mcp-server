@@ -15,4 +15,3 @@ tests
 node_modules
 *.md
 !README.md
-fly.toml
