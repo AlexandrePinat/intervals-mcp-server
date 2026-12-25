@@ -14,6 +14,7 @@ Serveur MCP Intervals.icu derrière le connecteur « Coach MCP » du coach trail
 
 - Un push sur `main` qui touche `src/`, `Dockerfile`, `pyproject.toml` ou `build-container.yml` lance la CI `build-container`, qui pousse l'image `coach-mcp-coachmcpcontainer:<sha8>` sur le registre Cloudflare. **Rien n'est déployé à ce stade.**
 - Le déploiement se fait depuis le repo sibling `coach-trail-running` : reporter le tag dans `infra/oauth-worker/wrangler.jsonc` par une PR (le pin est commité), puis lancer `npm run deploy` depuis ce dossier, sur un checkout à `origin/main` (`predeploy` refuse sinon). Runbook : `coach-trail-running/infra/oauth-worker/SETUP.md`, § Déploiement.
+- N'épingler qu'un SHA dont tous les contrôles sont verts : `build-container` part en même temps que les tests, une image existe donc même s'ils échouent (décision du 2026-12-25).
 - Prod = Worker Cloudflare `coach-mcp`, qui sert un Container Python.
 - Repo public, ce fichier compris : aucun secret, aucun account ID.
 
@@ -25,6 +26,7 @@ Serveur MCP Intervals.icu derrière le connecteur « Coach MCP » du coach trail
 
 ## Pièges
 
+- Relire `git diff` avant de stager, puis `git add <fichier>`, pas `git add -A` : les hooks `typos` et `ruff --fix` modifient des fichiers hors du changement voulu (décision du 2026-09-03).
 - `uv.lock` peut bouger dès qu'un `uv run` ou un `uv sync` tourne sans `--frozen`. `.claude/settings.json` pose `UV_FROZEN=1` pour les sessions Claude ; ailleurs, passer `--frozen`. Avec cette variable, `uv lock` ne relocke rien et sort en code 0 : pour un relock voulu, `env -u UV_FROZEN uv lock`.
 - `.gitignore`, repris de l'upstream, ignore `CLAUDE.md` et `.claude/` : les deux fichiers suivis l'ont été par `git add -f`, et un nouveau fichier sous `.claude/` le demande aussi.
 - Le hook `typos` anglicise les commentaires en français (« sur » devient « sure », « complet » devient « complete ») : lancer les autres hooks avec `SKIP=typos uv run --frozen pre-commit run --files …`. `pyproject.toml` protège `include_normalised`, vrai nom de paramètre, et ce fichier.
