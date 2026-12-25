@@ -109,6 +109,10 @@ default.check-filename = true
 default.check-file = true
 default.unicode = true
 default.locale = "en-us"
+# `normalised` : vrai nom de paramètre, à ne pas renommer.
+default.extend-words.normalised = "normalised"
+# Rédigé en français : typos y « corrige » de vrais mots.
+files.extend-exclude = ["CLAUDE.md"]
 
 [tool.pytest.ini_options]
 addopts = "-q"

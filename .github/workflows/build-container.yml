@@ -18,7 +18,7 @@ jobs:
   build-push:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       # N'affiche JAMAIS les valeurs — seulement longueur et conformité du format.
       - name: Diagnostic secrets (longueur/charset, sans fuite)
