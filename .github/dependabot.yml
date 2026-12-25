@@ -1,0 +1,38 @@
+# Dependabot : les alertes seules ne suffisaient pas (105 ouvertes le 25/12/2026, toutes sur `uv.lock`).
+# - Versions : le 1er du mois, une PR groupée par écosystème (mineures et correctifs), versions publiées
+#   depuis 7 jours au moins. Une majeure arrive en PR séparée.
+# - Sécurité : dès l'alerte, une PR groupée ; le délai de 7 jours ne s'y applique pas.
+# - `uv` : seul le verrou bouge (`lockfile-only`), dépendances transitives comprises (`allow`).
+#   `pyproject.toml` reste tel quel : la borne `mcp<2` tient, la 2.x est une migration.
+# Ce dépôt est un fork : ce fichier ne suffit pas, « Dependabot version updates » et « Dependabot
+# security updates » s'activent dans Settings > Advanced Security.
+# Merger ne change pas la prod : l'image s'installe sans le verrou (`pip install .`), qui ne pilote
+# que les tests. Déploiement : `CLAUDE.md`, § Runtime distant.
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    versioning-strategy: lockfile-only
+    allow:
+      - dependency-type: all
+    groups:
+      python:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      python-securite:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
